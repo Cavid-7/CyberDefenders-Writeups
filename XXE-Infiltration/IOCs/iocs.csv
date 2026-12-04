@@ -1,0 +1,11 @@
+﻿type,value,context
+ipv4,210.106.114.183,attacker
+ipv4,203.0.113.15,host in booking.php entity URL (role unconfirmed)
+hostname,pageturner4books.net,targeted web site
+uri,/review/upload.php,XXE-vulnerable endpoint
+filename,TheGreatGatsby.xml,first malicious XML
+filename,ToKillaMockingbird.xml,second malicious XML
+filename,PrideandPrejudice.xml,third malicious XML
+filename,booking.php,web shell
+path,/var/www/html/config.php,disclosed configuration file
+useragent,"Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/115.0",attacker client
