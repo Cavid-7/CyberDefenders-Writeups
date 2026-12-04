@@ -1,0 +1,34 @@
+﻿# Raw challenge / evidence files (NEVER commit)
+*.pcap
+*.pcapng
+*.cap
+*.zip
+*.7z
+*.rar
+*.evtx
+*.raw
+*.mem
+*.vmem
+*.dmp
+*.E01
+*.ad1
+*.iso
+*.ova
+*.vmdk
+
+# Potentially malicious samples
+*.exe
+*.dll
+*.bin
+*.scr
+*.docm
+*.xlsm
+
+# Local / OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
