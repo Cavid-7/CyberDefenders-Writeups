@@ -7,6 +7,7 @@ Structured write-ups of SOC, DFIR and Network Forensics labs from [CyberDefender
 | # | Lab Name | Category | Key Focus / MITRE Tactics | Tools Used | Difficulty |
 |---|----------|----------|---------------------------|------------|------------|
 | 1 | [XXE Infiltration](./XXE-Infiltration/) | Network Forensics | XXE Injection; Reconnaissance, Initial Access, Credential Access, Persistence | Wireshark, Brim | Easy |
+| 2 | [RetailBreach](./RetailBreach/) | Network Forensics | Directory brute-forcing, Stored XSS, Session hijacking, Path traversal; Reconnaissance, Initial Access, Execution, Credential Access, Discovery, Lateral Movement | Wireshark, NetworkMiner, Brim | Easy |
 
 ## Lab Directory Structure
 
@@ -30,4 +31,5 @@ Structured write-ups of SOC, DFIR and Network Forensics labs from [CyberDefender
 ## Author
 
 Cavid, aspiring SOC Analyst / DFIR Investigator.
+
 
