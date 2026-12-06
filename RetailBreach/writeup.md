@@ -19,7 +19,9 @@ Statistics > Endpoints > IPv4
 ip.addr == 111.224.180.128 && http
 ```
 
-![Q1 - Endpoints and HTTP traffic](./images/q1.png)
+![Q1 - Screenshot 1 of 2](./images/q1_1.png)
+
+![Q1 - Screenshot 2 of 2](./images/q1_2.png)
 
 | Role | IP address |
 |---|---|
@@ -40,7 +42,7 @@ ip.addr == 111.224.180.128 && http
 ip.src == 111.224.180.128 && http
 ```
 
-![Q2 - Automated requests from the attacker](./images/q2.png)
+![Q2 - Automated requests from the attacker](./images/q2_1.png)
 
 | Indicator | Observation |
 |---|---|
@@ -62,7 +64,9 @@ ip.src == 111.224.180.128 && http
 ip.src == 111.224.180.128 && http contains "script"
 ```
 
-![Q3 - POST request with the encoded review parameter](./images/q3.png)
+![Q3 - Screenshot 1 of 2](./images/q3_1.png)
+
+![Q3 - Screenshot 2 of 2](./images/q3_2.png)
 
 Attack logic:
 
@@ -90,7 +94,7 @@ The goal is to obtain the administrator's session data.
 ip.src == 135.143.142.5 && http contains "reviews.php"
 ```
 
-![Q4 - Administrator request to reviews.php](./images/q4.png)
+![Q4 - Administrator request to reviews.php](./images/q4_1.png)
 
 | Field | Value |
 |---|---|
@@ -112,7 +116,7 @@ ip.src == 135.143.142.5 && http contains "reviews.php"
 Frame 10106 > Right click > Follow > HTTP Stream
 ```
 
-![Q5 - Session ID in the Cookie header](./images/q5.png)
+![Q5 - Session ID in the Cookie header](./images/q5_1.png)
 
 | Field | Value |
 |---|---|
@@ -134,7 +138,7 @@ Frame 10106 > Right click > Follow > HTTP Stream
 ip.src == 111.224.180.128 && http && frame.number > 10106
 ```
 
-![Q6 - Request to log_viewer.php](./images/q6.png)
+![Q6 - Request to log_viewer.php](./images/q6_1.png)
 
 | Field | Value |
 |---|---|
@@ -157,7 +161,9 @@ ip.src == 111.224.180.128 && http && frame.number > 10106
 ip.src == 111.224.180.128 && http && frame.number > 10106
 ```
 
-![Q7 - Path traversal payload in the file parameter](./images/q7.png)
+![Q7 - Screenshot 1 of 2](./images/q7_1.png)
+
+![Q7 - Screenshot 2 of 2](./images/q7_2.png)
 
 | Field | Value |
 |---|---|
@@ -166,3 +172,4 @@ ip.src == 111.224.180.128 && http && frame.number > 10106
 | Target file | `/etc/passwd` |
 
 > **Answer:** `../../../../../etc/passwd`
+
